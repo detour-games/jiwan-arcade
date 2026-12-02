@@ -49,6 +49,21 @@
           "description": "首次发布网页版。开场三方桌面对战获胜后，可以前往城市中的其他对战地点。"
         }
       ]
+    },
+    {
+      "id": "suds-workshop",
+      "title": "泡泡洗护所",
+      "category": "清洁模拟",
+      "summary": "用水枪、肥皂和海绵洗掉小猪和其他顾客身上的泥渍，完成洗护订单。",
+      "cover": "./covers/suds-workshop.webp",
+      "releases": [
+        {
+          "version": "0.1",
+          "label": "v0.1",
+          "releasedAt": "2026-12-02T11:17:45+08:00",
+          "description": "首次发布网页版。第一单是「泥坑回来的小猪」，可用水枪、肥皂和海绵清洗，清洗进度保存在浏览器。"
+        }
+      ]
     }
   ]
 }

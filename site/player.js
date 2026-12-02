@@ -1,4 +1,5 @@
 import { gameUrl, loadCatalog, versionLinks, writeReleaseTime } from "./catalog.js?v=2";
+import { mountRating } from "./ratings.js?v=3";
 
 const title = document.querySelector("#game-title");
 const stage = document.querySelector("#stage");
@@ -11,14 +12,20 @@ async function start() {
   const version = query.get("version");
   const release = version === null ? game?.releases[0] : game?.releases.find((entry) => entry.version === version);
   if (!game || !release) {
-    title.textContent = game ? "找不到版本" : "找不到游戏";
-    status.textContent = game ? "请返回游戏库打开当前版本。" : "请返回游戏库选择一款游戏。";
+    status.textContent = game ? "找不到该版本。请返回游戏库打开当前版本。" : "找不到该游戏。请返回游戏库选择一款游戏。";
     return;
   }
 
   const url = gameUrl(game, release);
   title.textContent = game.title;
   document.title = game.title + " · " + release.label + " · 即玩游戏库";
+  document.querySelector("#game-category").textContent = game.category;
+  document.querySelector("#game-version").textContent = release.label;
+  document.querySelector("#game-author").textContent = game.author || "未署名";
+  document.querySelector("#game-summary").textContent = game.summary;
+  mountRating(document.querySelector("#rating"), game.id);
+  document.querySelector("#play-layout").classList.add("has-game");
+  document.querySelector("#game-details").hidden = false;
   document.querySelector("#standalone").href = url;
   document.querySelector("#player-actions").hidden = false;
 
@@ -39,7 +46,7 @@ async function start() {
   frame.allow = "autoplay; fullscreen; gamepad";
   frame.allowFullscreen = true;
   frame.addEventListener("load", () => {
-    status.hidden = true;
+    if (!status.classList.contains("stage-notice")) status.hidden = true;
   }, { once: true });
   frame.src = url;
   stage.append(frame);

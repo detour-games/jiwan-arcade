@@ -6,39 +6,58 @@
   <meta name="theme-color" content="#101615">
   <title>游玩 · 即玩游戏库</title>
   <link rel="icon" href="./favicon.ico">
-  <link rel="stylesheet" href="./site.css?v=2">
-  <script type="module" src="./site/player.js?v=2"></script>
+  <link rel="stylesheet" href="./site.css?v=3">
+  <script type="module" src="./site/player.js?v=3"></script>
 </head>
 <body class="play-page">
-  <div class="play-screen">
-    <header class="site-header">
-      <div class="wrap play-header">
-        <div class="player-heading">
-          <a class="back-link" href="./#games" aria-label="返回游戏库">
-            <i class="grid-icon" aria-hidden="true"></i>游戏库
-          </a>
-          <h1 id="game-title">游玩</h1>
-        </div>
-        <nav class="player-actions" id="player-actions" aria-label="游玩选项" hidden>
-          <a class="nav-link" href="#releases">版本信息</a>
-          <a class="action action-outline" id="standalone" target="_blank" rel="noopener">独立窗口</a>
-          <button class="action action-outline" id="fullscreen" type="button" hidden>
-            <i class="screen-icon" aria-hidden="true"></i>全屏
-          </button>
-        </nav>
-      </div>
-    </header>
-    <main class="stage" id="stage" aria-labelledby="game-title">
-      <p class="stage-message" id="stage-message" role="status">正在打开游戏…</p>
-      <noscript><p class="stage-message">启用 JavaScript 后可以打开游戏。</p></noscript>
-    </main>
-  </div>
-  <section class="wrap release-detail" id="releases" aria-labelledby="version-title" hidden>
-    <h2 id="version-title">版本信息</h2>
-    <div class="release-meta"><strong id="version-label"></strong><time id="version-time"></time></div>
-    <p id="version-notes"></p>
-    <div id="other-versions" hidden><h3>其他版本</h3></div>
-  </section>
+  <header class="site-header">
+    <div class="player-wrap play-header">
+      <a class="back-link" href="./#games" aria-label="返回游戏库">
+        <i class="grid-icon" aria-hidden="true"></i>游戏库
+      </a>
+      <nav class="player-actions" id="player-actions" aria-label="游玩选项" hidden>
+        <a class="action action-outline" id="standalone" target="_blank" rel="noopener">独立窗口</a>
+        <button class="action action-outline" id="fullscreen" type="button" hidden>
+          <i class="screen-icon" aria-hidden="true"></i>全屏
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="player-wrap player-main">
+    <div class="play-layout" id="play-layout">
+      <section class="stage" id="stage" aria-label="游戏画面">
+        <p class="stage-message" id="stage-message" role="status">正在打开游戏…</p>
+        <noscript><p class="stage-message">启用 JavaScript 后可以打开游戏。</p></noscript>
+      </section>
+      <aside class="game-details" id="game-details" aria-labelledby="game-title" hidden>
+        <p class="game-category" id="game-category"></p>
+        <h1 id="game-title"></h1>
+        <section class="details-rating" id="rating" aria-labelledby="rating-title">
+          <div class="rating-heading">
+            <h2 id="rating-title">我的评分</h2>
+            <output class="rating-score">未评分</output>
+          </div>
+          <div class="rating-options" role="radiogroup" aria-labelledby="rating-title"></div>
+          <p class="rating-hint">点击星星评分</p>
+          <p class="rating-error" role="status" hidden></p>
+        </section>
+        <dl class="game-credits">
+          <div><dt>版本</dt><dd><a class="version-badge" id="game-version" href="#releases"></a></dd></div>
+          <div><dt>作者</dt><dd id="game-author"></dd></div>
+        </dl>
+        <section class="details-section" aria-labelledby="intro-title">
+          <h2 id="intro-title">游戏简介</h2>
+          <p class="game-summary" id="game-summary"></p>
+        </section>
+      </aside>
+    </div>
+    <section class="release-detail" id="releases" aria-labelledby="version-title" hidden>
+      <h2 id="version-title">版本信息</h2>
+      <div class="release-meta"><strong id="version-label"></strong><time id="version-time"></time></div>
+      <p id="version-notes"></p>
+      <div id="other-versions" hidden><h3>其他版本</h3></div>
+    </section>
+  </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div>

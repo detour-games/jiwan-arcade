@@ -5,13 +5,14 @@
       "id": "football-fan-1993",
       "title": "球迷模拟器1993",
       "category": "足球策略",
+      "author": "看台阿岑",
       "summary": "支持天津津门虎，进场观赛，在比赛的关键时刻选择战术。",
       "cover": "./covers/football-fan-1993.webp",
       "releases": [
         {
           "version": "web-1",
           "webRevision": 2,
-          "label": "网页版 1",
+          "label": "v0.1",
           "releasedAt": "2026-12-02T09:14:00+08:00",
           "description": "首次发布天津队网页版。保留原作比赛逻辑、联赛阵容和赛程，首场在主场对阵重庆铜梁龙。"
         }
@@ -21,6 +22,7 @@
       "id": "moon-library",
       "title": "月下图书馆",
       "category": "经营模拟",
+      "author": "纸月鹿",
       "summary": "布置藏书室、开通借阅服务，把一间空大厅经营成魔法图书馆。",
       "cover": "./covers/moon-library.webp",
       "featureCover": "./covers/moon-library-feature.webp",
@@ -28,7 +30,7 @@
         {
           "version": "0.8.1",
           "webRevision": 2,
-          "label": "v0.8.1",
+          "label": "v0.1",
           "releasedAt": "2026-12-02T09:14:00+08:00",
           "description": "首次发布网页构建。可从新馆开始经营，也可直接进入已布置的特色馆试玩。"
         }
@@ -38,13 +40,14 @@
       "id": "tabletop-duel",
       "title": "小玩意大作战",
       "category": "桌面对战",
+      "author": "木桌小满",
       "summary": "让橡皮鸭、玩具恐龙和其他小物件组队，在桌面上交锋。",
       "cover": "./covers/tabletop-duel.webp",
       "releases": [
         {
           "version": "web-1",
           "webRevision": 2,
-          "label": "网页版 1",
+          "label": "v0.1",
           "releasedAt": "2026-12-02T09:14:00+08:00",
           "description": "首次发布网页版。开场三方桌面对战获胜后，可以前往城市中的其他对战地点。"
         }
@@ -54,6 +57,7 @@
       "id": "suds-workshop",
       "title": "泡泡洗护所",
       "category": "清洁模拟",
+      "author": "绵泡阿禾",
       "summary": "用水枪、肥皂和海绵洗掉小猪和其他顾客身上的泥渍，完成洗护订单。",
       "cover": "./covers/suds-workshop.webp",
       "releases": [

@@ -1,4 +1,19 @@
-import { loadCatalog, playerUrl, versionLinks } from "./catalog.js";
+import { loadCatalog, playerUrl, versionLinks } from "./catalog.js?v=2";
+import { renderRatingSummary, watchRatings } from "./ratings.js?v=3";
+
+function writeGameInfo(container, game, release) {
+  container.querySelector(".game-category").textContent = game.category;
+  container.querySelector(".version-badge").textContent = release.label;
+  container.querySelector(".catalog-author strong").textContent = game.author || "未署名";
+  container.querySelector(".catalog-intro p").textContent = game.summary;
+  container.querySelector(".rating-summary").dataset.ratingGame = game.id;
+}
+
+function refreshRatings() {
+  for (const summary of document.querySelectorAll("[data-rating-game]")) {
+    renderRatingSummary(summary, summary.dataset.ratingGame);
+  }
+}
 
 async function render() {
   const { featuredGameId, games } = await loadCatalog();
@@ -15,9 +30,7 @@ async function render() {
     link.setAttribute("aria-label", "开始玩《" + game.title + "》");
     card.querySelector("img").src = game.cover;
     card.querySelector("h3").textContent = game.title;
-    card.querySelector(".card-category").textContent = game.category;
-    card.querySelector(".card-version").textContent = latest.label;
-    card.querySelector(".card-summary").textContent = game.summary;
+    writeGameInfo(card, game, latest);
     list.append(card);
 
     if (older.length) {
@@ -40,12 +53,14 @@ async function render() {
     const content = document.querySelector("#spotlight-template").content.cloneNode(true);
     content.querySelector("img").src = featured.featureCover ?? featured.cover;
     content.querySelector("h1").textContent = featured.title;
-    content.querySelector(".spotlight-summary").textContent = featured.summary;
+    writeGameInfo(content, featured, featured.releases[0]);
     const launch = content.querySelector(".action-primary");
     launch.href = playerUrl(featured);
     launch.setAttribute("aria-label", "立即游玩《" + featured.title + "》");
     spotlight.append(content);
   }
+  refreshRatings();
+  watchRatings(refreshRatings);
 }
 
 render().catch(() => {

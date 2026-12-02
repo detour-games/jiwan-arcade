@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="./">
+  <title>球迷模拟器1993</title>
+  <link rel="stylesheet" href="./game.css">
+  <script src="./_framework/blazor.webassembly.js" autostart="false"></script>
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <p id="startup" role="status">正在载入球迷模拟器1993…</p>
+  <main id="game" hidden>
+    <header class="game-header">
+      <div class="game-title"><strong>球迷模拟器1993</strong><span id="location"></span></div>
+      <div class="game-info">
+        <time id="date"></time>
+        <span id="funds"></span>
+        <button id="save" type="button">存档</button>
+        <button id="mute" type="button" aria-pressed="false">音效</button>
+        <button id="restart" type="button">重开</button>
+      </div>
+    </header>
+    <section class="picture" id="picture" aria-label="游戏画面">
+      <img id="art" alt="" hidden>
+      <iframe id="pitch" title="三维赛场" hidden></iframe>
+      <canvas id="pitch-fallback" aria-label="比赛战术图" hidden></canvas>
+      <div id="tables" hidden></div>
+    </section>
+    <section class="controls" aria-label="当前场景">
+      <p id="note" aria-live="polite" hidden></p>
+      <div id="actions"></div>
+    </section>
+  </main>
+</body>
+</html>

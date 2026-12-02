@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'">
+  <title>球场</title>
+  <style>
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #101d25; color: #edf5ee; }
+    canvas { display: block; width: 100%; height: 100%; }
+    header { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); pointer-events: none;
+      display: grid; grid-template-columns: minmax(90px, 1fr) auto minmax(90px, 1fr); align-items: center;
+      gap: 14px; width: min(62%, 590px); font: 600 17px "Microsoft YaHei UI", "Segoe UI", sans-serif; }
+    header[hidden] { display: none; }
+    header .side { display: flex; align-items: center; gap: 10px; min-width: 0; white-space: nowrap; }
+    header .side::after { content: ''; flex: 1; height: 2px; background: currentColor; }
+    header .home { flex-direction: row-reverse; color: #6de4ff; }
+    header .away { color: #ff8278; }
+    .subtotal { min-width: 133px; padding: 5px 11px; display: flex; justify-content: space-between; gap: 13px;
+      align-items: center; background: #0b151d; border: 1px solid #37505a; border-radius: 3px;
+      font: 700 18px Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .score { white-space: pre; }
+    time { border-left: 1px solid #37505a; padding-left: 11px; font-size: 14px; color: #c3d7d2; }
+    .waiting time { color: #fae3ae; }
+    .player-labels, .match-commentary { position: absolute; pointer-events: none; }
+    .player-labels { inset: 0; overflow: hidden; }
+    .player-name { position: absolute; top: 0; left: 0; box-sizing: border-box; padding: 0 6px;
+      height: 23px; border: 1px solid #45636c; border-radius: 3px; background: #0b151df2;
+      white-space: nowrap; font: 600 14px/21px "Microsoft YaHei UI", "Segoe UI", sans-serif; }
+    .player-name.home { color: #b4f3ff; }
+    .player-name.away { color: #ffd3ce; }
+    .player-name[data-owner="true"] { background: #152327; border-color: #fae3ae; }
+    .match-commentary { left: 50%; bottom: 7px; transform: translateX(-50%); box-sizing: border-box;
+      width: max-content; max-width: calc(100% - 24px); padding: 6px 16px; border-top: 1px solid #45636c;
+      background: #0b151d; text-align: center; font: 600 17px/23px "Microsoft YaHei UI", "Segoe UI", sans-serif; }
+  </style>
+  <script type="module" src="./pitch.js"></script>
+</head>
+<body>
+  <canvas></canvas>
+  <header hidden><div class="side home"></div><div class="subtotal"><span class="score"></span><time></time></div><div class="side away"></div></header>
+  <div class="player-labels"></div>
+  <div class="match-commentary" hidden></div>
+</body>
+</html>

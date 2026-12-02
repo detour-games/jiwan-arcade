@@ -1,0 +1,107 @@
+:root {
+  color-scheme: dark;
+  --ink: #171d1c;
+  --panel: #252c2a;
+  --gold: #e3ca94;
+  --paper: #fff1d3;
+  --muted: #c0bbaa;
+  --border: #655b45;
+  background: var(--ink);
+  color: var(--paper);
+  font: 16px/1.6 "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+#startup { text-align: center; padding: 1rem; margin: 35vh auto 0; }
+#game { min-height: 100dvh; display: grid; grid-template-rows: auto minmax(16rem, 1fr) auto; }
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+  gap: .45rem 1rem;
+  padding: .55rem clamp(.7rem, 2.8vw, 2.25rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.game-title, .game-info { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; }
+.game-title strong { font-size: clamp(1.05rem, 2vw, 1.35rem); color: var(--paper); font-family: "Songti SC", SimSun, serif; }
+.game-info { font-size: .9rem; }
+
+button {
+  cursor: pointer;
+  min-height: 2.65rem;
+  border: 1px solid var(--border);
+  padding: .35rem .85rem;
+  border-radius: .45rem;
+  color: var(--paper);
+  background: var(--panel);
+}
+
+button:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+button:disabled { cursor: default; opacity: .45; }
+
+.picture {
+  position: relative;
+  display: grid;
+  min-height: 16rem;
+  overflow: hidden;
+  place-items: center;
+  background: #111817;
+}
+
+.picture > img { display: block; width: 100%; height: 100%; max-height: 72dvh; object-fit: contain; }
+
+.picture > iframe, #pitch-fallback {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#pitch.is-preparing { opacity: 0; pointer-events: none; }
+
+#tables {
+  position: absolute;
+  inset: .8rem clamp(.8rem,9vw,10rem);
+  overflow: auto;
+  padding: .6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: .45rem;
+  background: #252c2af5;
+}
+
+table { width: 100%; border-collapse: collapse; text-align: left; }
+td, th { padding: .55rem; border-bottom: 1px solid #4b5147; }
+td button { text-align: left; }
+
+.controls {
+  display: grid;
+  gap: .55rem;
+  background: var(--ink);
+  border-top: 1px solid var(--border);
+  padding: .7rem clamp(.7rem, 3.6vw, 3rem) .95rem;
+}
+
+#note { text-align: center; margin: .2rem auto; max-width: 65rem; white-space: pre-wrap; }
+#game.is-narrating #note { font-size: clamp(1.08rem, 2vw, 1.48rem); font-family: "Songti SC", SimSun, serif; }
+#actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem; }
+#actions button[data-action="continue"], #actions button[data-action="confirm"] { background: var(--gold); color: var(--ink); }
+
+@media (max-width: 42rem) {
+  .game-header { align-items: start; }
+  .game-title, .game-info { gap: .35rem .55rem; }
+  .picture > img { max-height: 65dvh; }
+  .controls { padding-inline: .5rem; }
+  #actions button { padding-inline: .55rem; }
+  #tables { inset: .4rem; padding-inline: .5rem; }
+}

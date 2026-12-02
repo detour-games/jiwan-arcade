@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#15181a">
+  <meta name="theme-color" content="#101615">
   <meta name="description" content="即玩游戏库收录原创游戏，打开网页即可游玩。">
   <title>即玩游戏库</title>
   <link rel="icon" href="./favicon.ico">
-  <link rel="stylesheet" href="./site.css">
-  <script type="module" src="./site/home.js"></script>
+  <link rel="stylesheet" href="./site.css?v=2">
+  <script type="module" src="./site/home.js?v=2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -17,14 +17,16 @@
         <span class="brand-mark" aria-hidden="true"><i class="play-icon"></i></span>
         即玩游戏库
       </a>
-      <nav aria-label="网站导航">
-        <a class="nav-link" href="#games"><i class="grid-icon" aria-hidden="true"></i>全部游戏</a>
+      <nav class="site-nav" aria-label="网站导航">
+        <a class="nav-link" href="./" aria-current="page">首页</a>
+        <a class="nav-link" href="#games">全部游戏</a>
+        <a class="nav-link" href="#history" hidden>历史版本</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap home">
-    <div id="spotlight"></div>
+    <section class="spotlight" id="spotlight" aria-label="精选游戏"></section>
     <section id="games" class="library" aria-labelledby="library-title">
       <h2 id="library-title">全部游戏</h2>
       <ul class="game-grid" id="game-list"></ul>
@@ -36,18 +38,32 @@
       <div class="history-list" id="history-list"></div>
     </section>
   </main>
-  <footer class="wrap site-footer"><a href="./third-party-notices.txt">第三方许可</a></footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="footer-brand" href="./">即玩游戏库</a>
+        <p>浏览器里的原创游戏。</p>
+      </div>
+      <nav class="footer-nav" aria-label="游戏目录">
+        <h2>游戏目录</h2>
+        <a href="#games">全部游戏</a>
+        <a href="#history" hidden>历史版本</a>
+      </nav>
+      <nav class="footer-nav" aria-label="站点信息">
+        <h2>站点信息</h2>
+        <a href="./third-party-notices.txt">第三方许可</a>
+      </nav>
+    </div>
+  </footer>
 
   <template id="spotlight-template">
-    <section class="spotlight" aria-labelledby="spotlight-title">
-      <img class="spotlight-image" alt="" fetchpriority="high">
-      <div class="spotlight-copy">
-        <p class="spotlight-label"><i class="accent-dot" aria-hidden="true"></i>精选游戏</p>
-        <h1 id="spotlight-title"></h1>
-        <p class="spotlight-summary"></p>
-        <a class="action action-primary"><i class="play-icon" aria-hidden="true"></i>立即游玩</a>
-      </div>
-    </section>
+    <img class="spotlight-image" alt="" fetchpriority="high">
+    <div class="spotlight-copy">
+      <p class="spotlight-label"><i class="accent-dot" aria-hidden="true"></i>精选游戏</p>
+      <h1 id="spotlight-title"></h1>
+      <p class="spotlight-summary"></p>
+      <a class="action action-primary"><i class="play-icon" aria-hidden="true"></i>立即游玩</a>
+    </div>
   </template>
 
   <template id="card-template">

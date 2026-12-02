@@ -28,23 +28,28 @@ async function render() {
       history.append(group);
     }
   }
-  document.querySelector("#history").hidden = !history.childElementCount;
+  const hasHistory = history.childElementCount > 0;
+  document.querySelector("#history").hidden = !hasHistory;
+  for (const link of document.querySelectorAll('a[href="#history"]')) link.hidden = !hasHistory;
 
   const featured = games.find((game) => game.id === featuredGameId && game.releases.length)
     ?? games.find((game) => game.releases.length);
+  const spotlight = document.querySelector("#spotlight");
+  spotlight.hidden = !featured;
   if (featured) {
-    const spotlight = document.querySelector("#spotlight-template").content.cloneNode(true);
-    spotlight.querySelector("img").src = featured.featureCover ?? featured.cover;
-    spotlight.querySelector("h1").textContent = featured.title;
-    spotlight.querySelector(".spotlight-summary").textContent = featured.summary;
-    const launch = spotlight.querySelector(".action-primary");
+    const content = document.querySelector("#spotlight-template").content.cloneNode(true);
+    content.querySelector("img").src = featured.featureCover ?? featured.cover;
+    content.querySelector("h1").textContent = featured.title;
+    content.querySelector(".spotlight-summary").textContent = featured.summary;
+    const launch = content.querySelector(".action-primary");
     launch.href = playerUrl(featured);
     launch.setAttribute("aria-label", "立即游玩《" + featured.title + "》");
-    document.querySelector("#spotlight").append(spotlight);
+    spotlight.append(content);
   }
 }
 
 render().catch(() => {
+  document.querySelector("#spotlight").hidden = true;
   const status = document.querySelector("#catalog-status");
   status.textContent = "游戏目录加载失败。请刷新页面重试。";
   status.hidden = false;

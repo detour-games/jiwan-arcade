@@ -90,7 +90,8 @@ function startPitch() {
   function resize(view) {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.55);
+    const pixels = Math.max(1, width * height);
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1920 * 1080 / pixels));
     const key = [width, height, ratio, view.scale, view.centerY, view.depthScale].join('/');
     if (key === cameraKey) return;
     cameraKey = key;

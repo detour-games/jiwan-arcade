@@ -2,7 +2,7 @@
 <html lang="en">
 	<head>
 	<script src="asset-map.js"></script>
-	<script src="load-assets.js"></script>
+	<script src="load-assets.js?v=2"></script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>月下图书馆</title>
@@ -115,6 +115,7 @@ body {
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":65184264,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
+window.fitArcadeCanvas(GODOT_CONFIG, 1440 * 900);
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {

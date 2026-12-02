@@ -10,6 +10,7 @@
       "releases": [
         {
           "version": "web-1",
+          "webRevision": 2,
           "label": "网页版 1",
           "releasedAt": "2026-12-02T09:14:00+08:00",
           "description": "首次发布天津队网页版。保留原作比赛逻辑、联赛阵容和赛程，首场在主场对阵重庆铜梁龙。"
@@ -26,6 +27,7 @@
       "releases": [
         {
           "version": "0.8.1",
+          "webRevision": 2,
           "label": "v0.8.1",
           "releasedAt": "2026-12-02T09:14:00+08:00",
           "description": "首次发布网页构建。可从新馆开始经营，也可直接进入已布置的特色馆试玩。"
@@ -41,6 +43,7 @@
       "releases": [
         {
           "version": "web-1",
+          "webRevision": 2,
           "label": "网页版 1",
           "releasedAt": "2026-12-02T09:14:00+08:00",
           "description": "首次发布网页版。开场三方桌面对战获胜后，可以前往城市中的其他对战地点。"

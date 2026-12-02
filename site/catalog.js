@@ -15,7 +15,8 @@ export function playerUrl(game, release) {
 }
 
 export function gameUrl(game, release) {
-  return "./games/" + encodeURIComponent(game.id) + "/" + encodeURIComponent(release.version) + "/index.html";
+  const entry = "./games/" + encodeURIComponent(game.id) + "/" + encodeURIComponent(release.version) + "/index.html";
+  return release.webRevision ? entry + "?web=" + encodeURIComponent(release.webRevision) : entry;
 }
 
 const dateFormat = new Intl.DateTimeFormat("zh-CN", {

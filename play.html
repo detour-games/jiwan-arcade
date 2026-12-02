@@ -3,31 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#15181a">
+  <meta name="theme-color" content="#101615">
   <title>游玩 · 即玩游戏库</title>
   <link rel="icon" href="./favicon.ico">
-  <link rel="stylesheet" href="./site.css">
-  <script type="module" src="./site/player.js"></script>
+  <link rel="stylesheet" href="./site.css?v=2">
+  <script type="module" src="./site/player.js?v=2"></script>
 </head>
 <body class="play-page">
   <div class="play-screen">
-  <header class="play-header">
-    <a class="back-link" href="./#games">
-      <i class="grid-icon" aria-hidden="true"></i>游戏库
-    </a>
-    <h1 id="game-title">游玩</h1>
-    <div class="player-actions" id="player-actions" hidden>
-      <button class="action action-outline" id="fullscreen" type="button" hidden>
-        <i class="screen-icon" aria-hidden="true"></i>全屏
-      </button>
-      <a class="action action-outline" id="standalone" target="_blank" rel="noopener">独立窗口</a>
-      <a class="action action-outline" href="#releases">版本</a>
-    </div>
-  </header>
-  <main class="stage" id="stage">
-    <p class="stage-message" id="stage-message" role="status">正在打开游戏…</p>
-    <noscript><p class="stage-message">启用 JavaScript 后可以打开游戏。</p></noscript>
-  </main>
+    <header class="site-header">
+      <div class="wrap play-header">
+        <div class="player-heading">
+          <a class="back-link" href="./#games" aria-label="返回游戏库">
+            <i class="grid-icon" aria-hidden="true"></i>游戏库
+          </a>
+          <h1 id="game-title">游玩</h1>
+        </div>
+        <nav class="player-actions" id="player-actions" aria-label="游玩选项" hidden>
+          <a class="nav-link" href="#releases">版本信息</a>
+          <a class="action action-outline" id="standalone" target="_blank" rel="noopener">独立窗口</a>
+          <button class="action action-outline" id="fullscreen" type="button" hidden>
+            <i class="screen-icon" aria-hidden="true"></i>全屏
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="stage" id="stage" aria-labelledby="game-title">
+      <p class="stage-message" id="stage-message" role="status">正在打开游戏…</p>
+      <noscript><p class="stage-message">启用 JavaScript 后可以打开游戏。</p></noscript>
+    </main>
   </div>
   <section class="wrap release-detail" id="releases" aria-labelledby="version-title" hidden>
     <h2 id="version-title">版本信息</h2>
@@ -35,5 +39,21 @@
     <p id="version-notes"></p>
     <div id="other-versions" hidden><h3>其他版本</h3></div>
   </section>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="footer-brand" href="./">即玩游戏库</a>
+        <p>浏览器里的原创游戏。</p>
+      </div>
+      <nav class="footer-nav" aria-label="游戏目录">
+        <h2>游戏目录</h2>
+        <a href="./#games">全部游戏</a>
+      </nav>
+      <nav class="footer-nav" aria-label="站点信息">
+        <h2>站点信息</h2>
+        <a href="./third-party-notices.txt">第三方许可</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

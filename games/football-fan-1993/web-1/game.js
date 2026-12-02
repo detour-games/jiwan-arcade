@@ -18,15 +18,23 @@ let busy = false;
 let stopped = false;
 let route = "";
 let lastUi = "";
+let lastPausedPitch = "";
 let lastTime = 0;
 
 function text(id, value) { find(id).textContent = value ?? ""; }
+
+function loadPitch() {
+  if (!pitch.hasAttribute("src")) pitch.src = "./pitch/index.html?v=2";
+}
 
 window.addEventListener("message", (event) => {
   if (event.origin !== location.origin || event.source !== pitch.contentWindow) return;
   const status = event.data?.pitchStatus;
   if (typeof status !== "string") return;
-  if (status === "ready" || status.startsWith("error:")) ready = true;
+  if (status === "ready" || status.startsWith("error:")) {
+    ready = true;
+    lastPausedPitch = "";
+  }
   if (status.startsWith("error:")) pitchFailed = true;
 });
 
@@ -112,9 +120,21 @@ function renderPitch(frame, showPitch) {
   pitch.hidden = !frame || pitchFailed;
   pitch.classList.toggle("is-preparing", !showPitch);
   fallback.hidden = !frame || !pitchFailed || !showPitch;
-  if (!frame) return;
+  if (!frame) {
+    lastPausedPitch = "";
+    return;
+  }
+  loadPitch();
+  const preview = { ...frame, focus: route };
+  if (frame.paused && !frame.reset && frame.actions.length === 0) {
+    const signature = JSON.stringify(preview);
+    if (signature === lastPausedPitch) return;
+    lastPausedPitch = signature;
+  } else {
+    lastPausedPitch = "";
+  }
   if (!pitchFailed) {
-    pitch.contentWindow?.postMessage({ ...frame, focus: route }, location.origin);
+    pitch.contentWindow?.postMessage(preview, location.origin);
     return;
   }
   if (!showPitch) return;
@@ -235,7 +255,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 try {
-  pitch.src = "./pitch/index.html";
   const appReady = new Promise((resolve) => { window.footballBrowserReady = resolve; });
   await Blazor.start();
   await appReady;
@@ -247,6 +266,8 @@ try {
   game.hidden = false;
   lastTime = performance.now() - 42;
   requestAnimationFrame(update);
+  if (window.requestIdleCallback) requestIdleCallback(loadPitch, { timeout: 1200 });
+  else requestAnimationFrame(() => requestAnimationFrame(loadPitch));
 } catch (error) {
   showError(error);
 }

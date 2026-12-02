@@ -1,4 +1,4 @@
-import { gameUrl, loadCatalog, versionLinks, writeReleaseTime } from "./catalog.js";
+import { gameUrl, loadCatalog, versionLinks, writeReleaseTime } from "./catalog.js?v=2";
 
 const title = document.querySelector("#game-title");
 const stage = document.querySelector("#stage");
@@ -39,7 +39,6 @@ async function start() {
   frame.allow = "autoplay; fullscreen; gamepad";
   frame.allowFullscreen = true;
   frame.addEventListener("load", () => {
-    frame.classList.add("is-loaded");
     status.hidden = true;
   }, { once: true });
   frame.src = url;

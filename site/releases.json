@@ -1,4 +1,5 @@
 {
+  "feedbackApi": "https://jiwan-arcade-community.ayuuki.chatgpt.site/api/game-feedback",
   "featuredGameId": "moon-library",
   "games": [
     {

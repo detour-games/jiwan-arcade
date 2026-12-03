@@ -1,3 +1,5 @@
+import { communityUrl, visitorId } from "./community.js?v=1";
+
 const labels = ["很差", "较差", "还行", "推荐", "力荐"];
 const storagePrefix = "jiwan-arcade:rating:";
 
@@ -19,8 +21,31 @@ export function watchRatings(refresh) {
   });
 }
 
-export function renderRatingSummary(container, gameId) {
-  const rating = readRating(gameId);
+async function sendRating(gameId, score, api, importExisting = false) {
+  const endpoint = communityUrl("/api/game-ratings", api);
+  endpoint.searchParams.set("game", gameId);
+  const response = await fetch(endpoint, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ visitorId: visitorId(), score, importExisting }),
+  });
+  if (!response.ok) throw new Error("评分同步失败");
+  return response.json();
+}
+
+export async function loadSharedRatings(gameIds, api) {
+  const imports = [];
+  for (const id of gameIds) {
+    const score = readRating(id);
+    if (score) imports.push(sendRating(id, score, api, true));
+  }
+  await Promise.allSettled(imports);
+  const response = await fetch(communityUrl("/api/game-ratings", api));
+  if (!response.ok) throw new Error("评分加载失败");
+  return response.json();
+}
+
+export function renderRatingSummary(container, summary) {
+  const rating = Math.round(summary?.average ?? 0);
   const stars = document.createElement("span");
   stars.className = "summary-stars";
   stars.setAttribute("aria-hidden", "true");
@@ -29,16 +54,24 @@ export function renderRatingSummary(container, gameId) {
   filled.textContent = "★".repeat(rating);
   stars.append(filled, "☆".repeat(labels.length - rating));
   const score = document.createElement("span");
-  score.textContent = rating ? `我的评分 ${rating}/${labels.length}` : "未评分";
+  if (summary === null) {
+    score.textContent = "评分暂不可用";
+  } else {
+    score.textContent = summary?.count
+      ? `${summary.average.toFixed(1)}/${labels.length} · ${summary.count} 人评分`
+      : "暂无玩家评分";
+  }
   container.replaceChildren(stars, score);
 }
 
-export function mountRating(panel, gameId) {
+export function mountRating(panel, gameId, api) {
   const group = panel.querySelector(".rating-options");
   const score = panel.querySelector(".rating-score");
   const hint = panel.querySelector(".rating-hint");
   const error = panel.querySelector(".rating-error");
-  let rating = 0;
+  const shared = panel.querySelector(".rating-community");
+  let rating = readRating(gameId);
+  let ratingRequest = 0;
 
   const options = labels.map((label, index) => {
     const option = document.createElement("label");
@@ -69,7 +102,6 @@ export function mountRating(panel, gameId) {
   }
 
   function refresh() {
-    rating = readRating(gameId);
     for (const { input } of options) input.checked = Number(input.value) === rating;
     score.value = rating ? `${rating}/${labels.length}` : "未评分";
     score.classList.toggle("star-filled", Boolean(rating));
@@ -78,17 +110,40 @@ export function mountRating(panel, gameId) {
   }
 
   group.addEventListener("pointerleave", () => preview(rating));
-  group.addEventListener("change", (event) => {
+  group.addEventListener("change", async (event) => {
+    ++ratingRequest;
+    const selected = Number(event.target.value);
+    for (const { input } of options) input.disabled = true;
+    preview(selected);
+    error.hidden = true;
     try {
-      localStorage.setItem(storagePrefix + gameId, event.target.value);
+      const summary = await sendRating(gameId, selected, api);
+      rating = selected;
+      try {
+        localStorage.setItem(storagePrefix + gameId, rating);
+      } catch {}
+      refresh();
+      renderRatingSummary(shared, summary);
     } catch {
       refresh();
-      error.textContent = "浏览器无法保存评分。";
+      error.textContent = "评分提交失败，请重新点星重试。";
       error.hidden = false;
-      return;
+    } finally {
+      for (const { input } of options) input.disabled = false;
     }
-    refresh();
   });
+
+  async function refreshCommunity() {
+    const request = ++ratingRequest;
+    const result = await loadSharedRatings([gameId], api).catch(() => null);
+    if (request === ratingRequest) renderRatingSummary(shared, result === null ? null : result[gameId]);
+  }
+
   refresh();
-  watchRatings(refresh);
+  refreshCommunity();
+  watchRatings(() => {
+    rating = readRating(gameId);
+    refresh();
+    refreshCommunity();
+  });
 }

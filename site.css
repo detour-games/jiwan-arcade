@@ -215,6 +215,7 @@ a.version-badge:hover { border-color: var(--accent); background: #3b4b2e; }
 .game-list {
   list-style: none;
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -222,7 +223,9 @@ a.version-badge:hover { border-color: var(--accent); background: #3b4b2e; }
 
 .game-card {
   display: grid;
-  grid-template-columns: minmax(14rem, 32%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  height: 100%;
   border-radius: 1rem;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -231,13 +234,14 @@ a.version-badge:hover { border-color: var(--accent); background: #3b4b2e; }
 }
 
 .game-card:hover { background: #272c2d; border-color: #81915b; }
+.card-cover { aspect-ratio: 16 / 9; }
 
 .card-copy {
   display: grid;
-  align-content: center;
   justify-items: start;
   gap: .25rem;
   padding: clamp(1rem, 2vw, 1.4rem);
+  overflow-wrap: anywhere;
 }
 
 .card-copy h3 { margin: 0; font-size: clamp(1.3rem, 2.1vw, 1.65rem); line-height: 1.3; }
@@ -354,6 +358,40 @@ a.version-badge:hover { border-color: var(--accent); background: #3b4b2e; }
 .details-section h2, .rating-heading h2 { margin: 0; font-size: 1rem; }
 .details-rating { margin-top: .75rem; }
 .game-summary { margin: .45rem 0 0; color: #d4ded7; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.feedback-input {
+  display: block;
+  width: 100%;
+  margin-top: .55rem;
+  padding: .6rem .7rem;
+  resize: vertical;
+  border: 1px solid #606c64;
+  border-radius: .55rem;
+  background: #181c1d;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.55;
+}
+
+.feedback-input::placeholder { color: var(--muted); }
+.feedback-input:focus-visible { outline-offset: 2px; }
+.feedback-status { margin: .4rem 0 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+.feedback-status:empty { margin: 0; }
+.feedback-action { margin-top: .6rem; min-height: 2.75rem; font-size: .9rem; }
+.feedback-action:disabled { opacity: .6; cursor: wait; }
+.feedback-suggestions { margin-top: 1rem; }
+.feedback-suggestions h3 { margin: 0; font-size: .94rem; }
+.feedback-list { display: grid; gap: .5rem; list-style: none; margin: .55rem 0 0; padding: 0; }
+.feedback-list:empty { margin: 0; }
+.feedback-list li {
+  padding: .55rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  background: #181c1d;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .rating-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .75rem; }
 .rating-score { color: var(--muted); font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .rating-options { display: flex; gap: .18rem; max-width: 15rem; margin-top: .3rem; }
@@ -382,6 +420,8 @@ a.version-badge:hover { border-color: var(--accent); background: #3b4b2e; }
 .rating-hint, .rating-error { margin: .2rem 0 0; font-size: .875rem; line-height: 1.5; }
 .rating-hint { color: var(--muted); }
 .rating-error { color: #ffc4a9; }
+.rating-community { margin: .45rem 0 0; }
+.rating-option:has(input:disabled) { cursor: wait; }
 
 .history-list, .version-list { display: grid; gap: .65rem; }
 .history-list article { padding: 1rem; border: 1px solid var(--border); border-radius: .85rem; }
@@ -413,6 +453,7 @@ a.version-badge:hover { border-color: var(--accent); background: #3b4b2e; }
 @media (max-width: 50rem) {
   .spotlight { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .spotlight-art { aspect-ratio: 16 / 9; }
+  .game-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 35rem) {
@@ -421,8 +462,11 @@ a.version-badge:hover { border-color: var(--accent); background: #3b4b2e; }
   .brand-mark { width: 1.9rem; height: 1.9rem; }
   .nav-link { padding-inline: .55rem; }
   .spotlight { border-radius: 1rem; }
-  .game-card { grid-template-columns: minmax(0, 1fr); }
-  .card-cover { aspect-ratio: 16 / 9; }
+  .game-list { gap: .65rem; }
+  .card-copy { padding: .7rem; }
+  .card-copy h3 { font-size: 1.1rem; }
+  .card-copy .catalog-meta { gap: .35rem .5rem; }
+  .card-copy .catalog-intro p { font-size: .875rem; }
   .play-header { min-height: 3.7rem; }
   .player-actions .action { padding-inline: .55rem; }
   .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; padding-block: 1.45rem; }

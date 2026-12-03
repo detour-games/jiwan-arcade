@@ -1,5 +1,7 @@
 import { gameUrl, loadCatalog, versionLinks, writeReleaseTime } from "./catalog.js?v=2";
-import { mountRating } from "./ratings.js?v=3";
+import { startVisitTracking } from "./community.js?v=1";
+import { mountFeedback } from "./feedback.js?v=2";
+import { mountRating } from "./ratings.js?v=4";
 
 const title = document.querySelector("#game-title");
 const stage = document.querySelector("#stage");
@@ -7,7 +9,7 @@ const status = document.querySelector("#stage-message");
 
 async function start() {
   const query = new URLSearchParams(window.location.search);
-  const { games } = await loadCatalog();
+  const { games, feedbackApi } = await loadCatalog();
   const game = games.find((entry) => entry.id === query.get("game"));
   const version = query.get("version");
   const release = version === null ? game?.releases[0] : game?.releases.find((entry) => entry.version === version);
@@ -23,7 +25,9 @@ async function start() {
   document.querySelector("#game-version").textContent = release.label;
   document.querySelector("#game-author").textContent = game.author || "未署名";
   document.querySelector("#game-summary").textContent = game.summary;
-  mountRating(document.querySelector("#rating"), game.id);
+  startVisitTracking(feedbackApi);
+  mountRating(document.querySelector("#rating"), game.id, feedbackApi);
+  mountFeedback(document.querySelector("#game-feedback"), game.id, feedbackApi);
   document.querySelector("#play-layout").classList.add("has-game");
   document.querySelector("#game-details").hidden = false;
   document.querySelector("#standalone").href = url;

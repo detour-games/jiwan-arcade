@@ -1,5 +1,6 @@
 import { loadCatalog, playerUrl, versionLinks } from "./catalog.js?v=2";
-import { renderRatingSummary, watchRatings } from "./ratings.js?v=3";
+import { startVisitTracking } from "./community.js?v=1";
+import { loadSharedRatings, renderRatingSummary, watchRatings } from "./ratings.js?v=4";
 
 function writeGameInfo(container, game, release) {
   container.querySelector(".game-category").textContent = game.category;
@@ -9,14 +10,8 @@ function writeGameInfo(container, game, release) {
   container.querySelector(".rating-summary").dataset.ratingGame = game.id;
 }
 
-function refreshRatings() {
-  for (const summary of document.querySelectorAll("[data-rating-game]")) {
-    renderRatingSummary(summary, summary.dataset.ratingGame);
-  }
-}
-
 async function render() {
-  const { featuredGameId, games } = await loadCatalog();
+  const { featuredGameId, games, feedbackApi } = await loadCatalog();
   const cardTemplate = document.querySelector("#card-template");
   const list = document.querySelector("#game-list");
   const history = document.querySelector("#history-list");
@@ -58,6 +53,16 @@ async function render() {
     launch.href = playerUrl(featured);
     launch.setAttribute("aria-label", "立即游玩《" + featured.title + "》");
     spotlight.append(content);
+  }
+  startVisitTracking(feedbackApi);
+  let lastRequest = 0;
+  async function refreshRatings() {
+    const current = ++lastRequest;
+    const results = await loadSharedRatings(games.map(game => game.id), feedbackApi).catch(() => null);
+    if (current !== lastRequest) return;
+    for (const summary of document.querySelectorAll("[data-rating-game]")) {
+      renderRatingSummary(summary, results === null ? null : results[summary.dataset.ratingGame]);
+    }
   }
   refreshRatings();
   watchRatings(refreshRatings);

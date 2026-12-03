@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#101615">
   <title>游玩 · 即玩游戏库</title>
   <link rel="icon" href="./favicon.ico">
-  <link rel="stylesheet" href="./site.css?v=3">
-  <script type="module" src="./site/player.js?v=3"></script>
+  <link rel="stylesheet" href="./site.css?v=5">
+  <script type="module" src="./site/player.js?v=5"></script>
 </head>
 <body class="play-page">
   <header class="site-header">
@@ -40,6 +40,7 @@
           <div class="rating-options" role="radiogroup" aria-labelledby="rating-title"></div>
           <p class="rating-hint">点击星星评分</p>
           <p class="rating-error" role="status" hidden></p>
+          <p class="rating-community rating-summary" aria-label="玩家汇总评分">正在加载玩家评分…</p>
         </section>
         <dl class="game-credits">
           <div><dt>版本</dt><dd><a class="version-badge" id="game-version" href="#releases"></a></dd></div>
@@ -48,6 +49,21 @@
         <section class="details-section" aria-labelledby="intro-title">
           <h2 id="intro-title">游戏简介</h2>
           <p class="game-summary" id="game-summary"></p>
+        </section>
+        <section class="details-section" id="game-feedback" aria-labelledby="feedback-title">
+          <h2 id="feedback-title"><label for="feedback-input">如何改进游戏？</label></h2>
+          <form id="feedback-form">
+            <textarea class="feedback-input" id="feedback-input" rows="4" maxlength="2000" placeholder="写下你希望改进的地方" aria-describedby="feedback-visibility" required></textarea>
+            <p class="feedback-status" id="feedback-visibility">审核通过的留言会公开显示。</p>
+            <button class="action action-primary feedback-action" type="submit">提交建议</button>
+            <p class="feedback-status" id="feedback-submit-status" role="status"></p>
+          </form>
+          <div class="feedback-suggestions">
+            <h3>玩家建议</h3>
+            <ul class="feedback-list" id="feedback-list"></ul>
+            <p class="feedback-status" id="feedback-list-status" role="status">正在加载建议…</p>
+            <button class="action action-outline feedback-action" id="feedback-more" type="button" hidden>查看更多建议</button>
+          </div>
         </section>
       </aside>
     </div>
